@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiktionary Daily</title>
+<style>
+  @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; src: url(fonts/eb-garamond-latin-400-normal.woff2) format("woff2"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 700; font-style: normal; src: url(fonts/eb-garamond-latin-700-normal.woff2) format("woff2"); }
+  @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; src: url(fonts/eb-garamond-latin-400-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Jost"; font-weight: 400; font-style: italic; src: url(fonts/jost-latin-400-italic.woff2) format("woff2"); }
+  html { --s: 1; }
+  html, body { background: transparent; }
+  body { margin: 0; padding: calc(16px * var(--s)) calc(19px * var(--s)) calc(30px * var(--s)) calc(20px * var(--s)); overflow: hidden; user-select: none; -webkit-user-select: none; cursor: default; font-family: "EB Garamond", Garamond, Georgia, serif; color: #000; }
+  .widget { container-type: inline-size; width: calc(461px * var(--s)); }
+  /* Positions follow the 1832 x 910 mockup; 1cqw = 1% of the card's width. */
+  .card {
+    position: relative; aspect-ratio: 1832 / 910;
+    background: #c8c8c8; border-radius: 10.8cqw;
+    box-shadow: 1.1cqw 1.3cqw 2cqw rgba(0,0,0,.4);
+  }
+  .card > * { position: absolute; margin: 0; }
+  /* Old word fades out; the new one glides up and fades in, one line after another. */
+  .card.swapping .head, .card.swapping .defs { opacity: 0; transition: opacity .25s ease; }
+  .rise { animation: rise .65s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 85ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(1.7cqw); } to { opacity: 1; transform: none; } }
+  h1, .head, .foot { line-height: 1; white-space: nowrap; }
+  h1 { left: 6.2cqw; top: 3.19cqw; font-weight: 400; font-size: 12.87cqw; }
+  h1 i { color: #2e2e2e; }
+  .head { left: 7.5cqw; right: 7cqw; top: 16.25cqw; font-size: 4.67cqw; line-height: 1.35; overflow: hidden; text-overflow: ellipsis; }
+  .head b { font-weight: 700; }
+  .head svg { width: 2.7cqw; height: 2.7cqw; margin-left: .9cqw; vertical-align: .15cqw; fill: #333; }
+  .head svg[hidden] { display: none; }
+  .defs {
+    left: 7.5cqw; right: 8cqw; top: 22.6cqw; height: 19.9cqw; overflow-y: auto; scrollbar-width: none;
+    padding: 0 5cqw 0 0; box-sizing: border-box; font-size: 3.9cqw; line-height: 4.5cqw;
+  }
+  .defs::-webkit-scrollbar { display: none; }
+  .defs.more {
+    -webkit-mask-image: linear-gradient(#000 52%, rgba(0,0,0,.5) 80%, transparent);
+    mask-image: linear-gradient(#000 52%, rgba(0,0,0,.5) 80%, transparent);
+  }
+  .defs h2 {
+    margin: 2.1cqw 0 -.35cqw; font: italic 400 2.6cqw/3cqw "Jost", "Futura", "Avenir Next", "Century Gothic", sans-serif;
+    letter-spacing: .01em; text-transform: uppercase; color: #3a3a3a;
+  }
+  .defs section:first-child h2 { margin-top: 0; }
+  .defs ol { margin: 0; padding: 0 0 0 10.7cqw; }
+  li { margin-bottom: .2cqw; padding-left: .9cqw; }
+  .defs #tail { height: 0; }
+  button { font-family: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+  .defs.less { -webkit-mask-image: linear-gradient(transparent, #000 14%); mask-image: linear-gradient(transparent, #000 14%); }
+  .defs.less.more {
+    -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 52%, rgba(0,0,0,.5) 80%, transparent);
+    mask-image: linear-gradient(transparent, #000 14%, #000 52%, rgba(0,0,0,.5) 80%, transparent);
+  }
+  hr { left: 5.1cqw; right: 5.3cqw; top: 43cqw; border: 0; height: .22cqw; background: #eee; }
+  .foot { top: 44.9cqw; font-size: 2.66cqw; }
+  .credit { left: 7.5cqw; font-size: 2.75cqw; color: #f2f2f2; }
+  .credit a { color: inherit; }
+  .credit.note { color: #000; font-weight: 700; }
+  .credit .act { font: inherit; font-weight: 700; color: #000; text-decoration: underline; margin-left: 1.1cqw; }
+  .action { font-weight: 700; color: #000; text-decoration: none; }
+  .action:hover { text-decoration: underline; }
+  .see { left: 55.3cqw; }
+  .random { right: 8.8cqw; }
+  .action:disabled { opacity: .45; cursor: wait; text-decoration: none; }
+  @media (prefers-reduced-motion: reduce) { .rise { animation: none; } .card.swapping .head, .card.swapping .defs { transition: none; } }
+</style>
+</head>
+<body>
+<div class="widget">
+  <div class="card" data-tauri-drag-region>
+    <h1 data-tauri-drag-region>Wiktionary <i>Daily</i></h1>
+    <p class="head" data-tauri-drag-region aria-live="polite"><b id="word">Turning pages…</b><svg id="star" viewBox="0 0 24 24" hidden aria-label="Saved"><path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7L12 17.5 6 20.9l1.3-6.7-5-4.7 6.8-.8z"/></svg></p>
+    <div class="defs" id="defs" tabindex="0"></div>
+    <hr data-tauri-drag-region>
+    <p class="foot credit" data-tauri-drag-region>Text from <a href="https://en.wiktionary.org/" target="_blank" rel="noopener">Wiktionary</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>
+    <a class="foot action see" id="see" target="_blank" rel="noopener">See word.</a>
+    <button class="foot action random" id="again">Random word.</button>
+  </div>
+</div>
+
+<script>
+const API = "https://en.wiktionary.org";
+const KEY = "wiktionary-daily";
+// Words whose first senses carry these labels are skipped.
+const SKIP = /^\([^)]*(vulgar|offensive|slur|derogatory)/i;
+
+const $ = id => document.getElementById(id);
+const wikiUrl = word => `${API}/wiki/${encodeURIComponent(word.replace(/ /g, "_"))}#English`;
+const today = () => new Date().toLocaleDateString("en-CA");
+
+async function getJSON(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(res.status);
+  return res.json();
+}
+
+// Jump to a random spot in the alphabetical list of English lemmas.
+async function randomTitles() {
+  const letter = () => "abcdefghijklmnopqrstuvwxyz"[Math.random() * 26 | 0];
+  const params = new URLSearchParams({
+    action: "query", list: "categorymembers", cmtitle: "Category:English_lemmas",
+    cmnamespace: 0, cmlimit: 50, cmstartsortkeyprefix: letter() + letter() + letter(),
+    format: "json", origin: "*"
+  });
+  const data = await getJSON(`${API}/w/api.php?${params}`);
+  return data.query.categorymembers.map(m => m.title).sort(() => Math.random() - 0.5);
+}
+
+// Definitions arrive as HTML. Parse it inertly and keep only the text.
+function plain(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  doc.querySelectorAll("style, script, sup, ol, ul, dl").forEach(n => n.remove());
+  return doc.body.textContent.replace(/\s+/g, " ").trim();
+}
+
+async function lookUp(title) {
+  const data = await getJSON(`${API}/api/rest_v1/page/definition/${encodeURIComponent(title.replace(/ /g, "_"))}`);
+  const sections = (data.en || [])
+    .map(e => ({ pos: e.partOfSpeech, defs: e.definitions.map(d => plain(d.definition)).filter(Boolean) }))
+    .filter(sec => sec.defs.length);
+  if (!sections.length || sections.some(sec => sec.defs.slice(0, 3).some(d => SKIP.test(d)))) return null;
+  return { date: today(), word: title, sections };
+}
+
+async function findWord() {
+  for (let round = 0; round < 3; round++) {
+    for (const title of (await randomTitles()).slice(0, 5)) {
+      try {
+        const entry = await lookUp(title);
+        if (entry) return entry;
+      } catch (e) { /* no definition for this title, try the next */ }
+    }
+  }
+  throw new Error("No word found");
+}
+
+function updateArrow() {
+  const list = $("defs");
+  const more = list.scrollHeight - list.clientHeight - list.scrollTop > 4;
+  const less = list.scrollTop > 4;
+  list.classList.toggle("more", more);
+  list.classList.toggle("less", less);
+}
+
+// Leave room after the last section so its heading can reach the top too.
+function sizeTail() {
+  const list = $("defs"), secs = list.querySelectorAll("section");
+  const tail = $("tail");
+  if (!tail) return;
+  tail.style.height = "0px";
+  if (secs.length < 2) return;
+  const last = secs[secs.length - 1];
+  tail.style.height = Math.max(0, list.clientHeight - last.offsetHeight) + "px";
+}
+
+function show({ word, sections }) {
+  $("word").textContent = word;
+  $("see").href = wikiUrl(word);
+  const nodes = sections.map(({ pos, defs }) => {
+    const sec = document.createElement("section");
+    const h = Object.assign(document.createElement("h2"), { textContent: pos });
+    const ol = document.createElement("ol");
+    ol.append(...defs.map(text => Object.assign(document.createElement("li"), { textContent: text })));
+    sec.append(h, ol);
+    return sec;
+  });
+  $("defs").replaceChildren(...nodes, Object.assign(document.createElement("div"), { id: "tail" }));
+  $("defs").scrollTop = 0;
+  sizeTail();
+  updateArrow();
+  // Glide the headword, then each visible heading / definition, in turn.
+  const head = document.querySelector(".head");
+  head.classList.remove("rise"); void head.offsetWidth;
+  head.style.setProperty("--i", 0); head.classList.add("rise");
+  let i = 1;
+  for (const row of $("defs").querySelectorAll("h2, li")) {
+    if (row.offsetTop >= $("defs").clientHeight) break;
+    row.style.setProperty("--i", i++); row.classList.add("rise");
+  }
+}
+
+// ---- Remembered state ------------------------------------------------------------
+const SETTINGS_KEY = "wd-settings", HIST_KEY = "wd-history", SAVED_KEY = "wd-saved";
+const SCALES = { small: 0.8, medium: 1, large: 1.25 };
+const HISTORY_MAX = 50, RECENT_MAX = 10, SAVED_MENU_MAX = 30, SAVED_MAX = 500, RETRY = 20 * 1000;
+const HELP = {
+  report: "https://github.com/DooDooNonsense/WiktionaryDaily/issues",
+  wiktionary: "https://en.wiktionary.org/",
+  wotd: "https://en.wiktionary.org/wiki/Wiktionary:Word_of_the_day",
+  license: "https://creativecommons.org/licenses/by-sa/4.0/"
+};
+const store = {
+  get(key, fallback) { try { const v = JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch (e) { return fallback; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {} }
+};
+const validEntry = e => !!e && typeof e.word === "string" && Array.isArray(e.sections);
+
+let settings = { interval: 2 * 60 * 1000, paused: false, size: "medium", keepTop: false, lock: false, ...store.get(SETTINGS_KEY, {}) };
+if (!(settings.size in SCALES)) settings.size = "medium";
+const hist = store.get(HIST_KEY, { list: [], pos: -1 });
+hist.list = Array.isArray(hist.list) ? hist.list.filter(validEntry) : [];
+hist.pos = Math.min(Math.max(hist.pos | 0, -1), hist.list.length - 1);
+let saved = store.get(SAVED_KEY, []);
+saved = Array.isArray(saved) ? saved.filter(validEntry) : [];
+
+const saveSettings = () => store.set(SETTINGS_KEY, settings);
+const intervalMs = () => settings.interval > 0 ? settings.interval : Infinity;   // 0 = never
+
+let busy = false, shownAt = 0, retryAt = 0, current = null, hovering = false, recentIdx = [];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const isSaved = () => !!current && saved.some(e => e.word === current.word);
+const updateStar = () => $("star").toggleAttribute("hidden", !isSaved());   // SVG has no .hidden property
+
+// Tell the native menus what they should show (checkmarks, history, saved words).
+function syncNative() {
+  const core = window.__TAURI__?.core;
+  if (!core) return;
+  recentIdx = hist.list.map((_, i) => i).filter(i => i !== hist.pos).reverse().slice(0, RECENT_MAX);
+  core.invoke("sync_state", { state: {
+    hasWord: !!current, saved: isSaved(),
+    canBack: hist.pos > 0, canNext: hist.pos < hist.list.length - 1,
+    recent: recentIdx.map(i => hist.list[i].word),
+    savedList: saved.slice(0, SAVED_MENU_MAX).map(e => e.word),
+    paused: settings.paused, interval: settings.interval, size: settings.size,
+    keepTop: settings.keepTop, lock: settings.lock
+  } }).catch(() => {});
+}
+
+// ---- Showing words --------------------------------------------------------------
+async function swap(entry) {
+  const card = document.querySelector(".card");
+  if (current) { card.classList.add("swapping"); await wait(260); }   // fade out the old word
+  show(entry);
+  current = entry;
+  updateStar();
+  card.classList.remove("swapping");                                  // fade in the new one
+}
+
+function record(entry) {
+  hist.list.push(entry);
+  if (hist.list.length > HISTORY_MAX) hist.list.splice(0, hist.list.length - HISTORY_MAX);
+  hist.pos = hist.list.length - 1;
+  store.set(HIST_KEY, hist);
+}
+
+// remember: add to the history. keepTime: restoring the word that was showing when the app closed.
+async function showEntry(entry, { remember = false, keepTime = false } = {}) {
+  entry = { ...entry, time: keepTime && entry.time > 0 ? entry.time : Date.now() };
+  if (remember) record(entry);
+  store.set(KEY, entry);
+  shownAt = entry.time;
+  retryAt = 0;
+  await swap(entry);
+  syncNative();
+}
+
+async function run(job) {
+  if (busy) return;
+  busy = true;
+  $("again").disabled = true;
+  try { await job(); } finally { busy = false; $("again").disabled = false; }
+}
+
+// A new word on a timer (every two minutes unless you change it). The current word is
+// remembered, so reopening the widget inside that window shows the same one.
+function load(fresh) {
+  return run(async () => {
+    try {
+      const entry = store.get(KEY, null);
+      const stale = !validEntry(entry) || !(entry.time > 0) ||
+        (!settings.paused && Date.now() - entry.time >= intervalMs());
+      if (fresh || stale) {
+        await showEntry(await findWord(), { remember: true });
+      } else {
+        const known = hist.list[hist.pos];
+        await showEntry(entry, { remember: !known || known.word !== entry.word, keepTime: true });
+      }
+    } catch (e) {
+      retryAt = Date.now() + RETRY;                 // try again in a few seconds
+      if (!current) {                               // keep showing the old word if there is one
+        $("word").textContent = "Couldn't reach Wiktionary";
+        $("see").removeAttribute("href");
+        $("defs").replaceChildren();
+        updateArrow();
+      }
+    }
+  });
+}
+
+function go(pos) {                                  // Previous / Next / Recent
+  if (busy || pos < 0 || pos >= hist.list.length || pos === hist.pos) return;
+  hist.pos = pos;
+  store.set(HIST_KEY, hist);
+  return run(() => showEntry(hist.list[pos]));
+}
+
+// ---- Footer notes ("Copied.", the clear-all question) -----------------------------
+const credit = document.querySelector(".credit");
+const creditHome = [...credit.childNodes].map(n => n.cloneNode(true));
+let creditTimer = 0;
+function restoreCredit() {
+  clearTimeout(creditTimer);
+  credit.classList.remove("note");
+  credit.replaceChildren(...creditHome.map(n => n.cloneNode(true)));
+}
+function flash(text, ms = 1800) {
+  clearTimeout(creditTimer);
+  credit.classList.add("note");
+  credit.replaceChildren(text);
+  creditTimer = setTimeout(restoreCredit, ms);
+}
+function askClear() {
+  if (!saved.length) return flash("No saved words yet.");
+  clearTimeout(creditTimer);
+  const button = (label, onclick) => Object.assign(document.createElement("button"), { className: "act", textContent: label, onclick });
+  credit.classList.add("note");
+  credit.replaceChildren(
+    `Clear ${saved.length} saved word${saved.length === 1 ? "" : "s"}? `,
+    button("Clear", () => { saved = []; store.set(SAVED_KEY, saved); updateStar(); syncNative(); flash("Saved words cleared."); }),
+    button("Cancel", restoreCredit));
+  creditTimer = setTimeout(restoreCredit, 8000);
+}
+
+// ---- Saving, copying, settings ----------------------------------------------------
+function toggleSave() {
+  if (!current) return;
+  const i = saved.findIndex(e => e.word === current.word);
+  if (i >= 0) { saved.splice(i, 1); flash("Removed from saved words."); }
+  else {
+    saved.unshift({ word: current.word, sections: current.sections, savedAt: Date.now() });
+    saved.length = Math.min(saved.length, SAVED_MAX);
+    flash("Saved.");
+  }
+  store.set(SAVED_KEY, saved);
+  updateStar();
+  syncNative();
+}
+
+const formatEntry = e => [e.word, ...e.sections.flatMap(s => [s.pos.toUpperCase(), ...s.defs.map((d, i) => `${i + 1}. ${d}`)])].join("\n");
+
+async function copy(text, note) {
+  try {
+    const native = window.__TAURI__?.clipboardManager;
+    if (native) await native.writeText(text); else await navigator.clipboard.writeText(text);
+    flash(note);
+  } catch (e) { flash("Couldn't copy."); }
+}
+
+function openLink(url) {
+  const opener = window.__TAURI__?.opener;
+  if (opener) opener.openUrl(url); else window.open(url, "_blank", "noopener");
+}
+
+function applySize(name) {
+  if (!(name in SCALES)) return;
+  settings.size = name;
+  document.documentElement.style.setProperty("--s", SCALES[name]);
+  sizeTail(); updateArrow();
+}
+
+const dragEls = [...document.querySelectorAll("[data-tauri-drag-region]")];
+function applyLock(on) {
+  settings.lock = on;
+  for (const el of dragEls) { if (on) el.removeAttribute("data-tauri-drag-region"); else el.setAttribute("data-tauri-drag-region", ""); }
+}
+
+// Actions arrive from the native menus as "name" or "name:value".
+function handleMenu(action) {
+  const colon = action.indexOf(":");
+  const kind = colon < 0 ? action : action.slice(0, colon), arg = colon < 0 ? "" : action.slice(colon + 1);
+  switch (kind) {
+    case "new-word": load(true); break;
+    case "prev-word": go(hist.pos - 1); break;
+    case "next-word": go(hist.pos + 1); break;
+    case "see-word": if (current) openLink(wikiUrl(current.word)); break;
+    case "recent": { const i = recentIdx[Number(arg)]; if (i != null) go(i); break; }
+    case "saved": { const e = saved[Number(arg)]; if (e) run(() => showEntry(e, { remember: true })); break; }
+    case "save-toggle": toggleSave(); break;
+    case "clear-saved": askClear(); break;
+    case "copy-saved": copy(saved.map(formatEntry).join("\n\n"), "Copied saved words."); break;
+    case "copy-word": if (current) copy(current.word, "Copied word."); break;
+    case "copy-word-def": if (current) copy(formatEntry(current), "Copied word and definitions."); break;
+    case "copy-link": if (current) copy(wikiUrl(current.word), "Copied link."); break;
+    case "pause": settings.paused = arg === "on"; if (!settings.paused) shownAt = Date.now(); saveSettings(); break;
+    case "interval": settings.interval = Number(arg) || 0; shownAt = Date.now(); retryAt = 0; saveSettings(); break;
+    case "size": applySize(arg); saveSettings(); break;
+    case "lock": applyLock(arg === "on"); saveSettings(); break;
+    case "keep-top": settings.keepTop = arg === "on"; saveSettings(); break;
+    case "help": if (HELP[arg]) openLink(HELP[arg]); break;
+  }
+}
+window.__TAURI__?.event?.listen("menu", e => handleMenu(String(e.payload)));
+
+$("again").onclick = () => load(true);
+// Hover near the top or bottom edge of the text to ease-scroll that way.
+const list = $("defs");
+let dir = 0, raf = 0, vel = 0, last = 0;
+function glide(now) {
+  const dt = Math.min((now - (last || now)) / 1000, 0.05); last = now;
+  const target = dir < 0 ? 0 : list.scrollHeight - list.clientHeight;
+  const gap = target - list.scrollTop;
+  // Steady speed (capped, so long entries stay controllable), easing out as the end nears.
+  const goal = dir ? Math.sign(gap) * Math.min(list.clientHeight * 4, Math.max(Math.abs(gap) * 3.5, 6)) : 0;
+  vel += (goal - vel) * Math.min(1, dt * 14);
+  if (!dir && Math.abs(vel) < 4 || dir && Math.abs(gap) < 0.5) { vel = 0; last = 0; raf = 0; return; }
+  list.scrollTop += vel * dt;
+  raf = requestAnimationFrame(glide);
+}
+function aim(e) {
+  const r = list.getBoundingClientRect(), zone = r.height * 0.3;
+  const d = e.clientY < r.top + zone ? -1 : e.clientY > r.bottom - zone ? 1 : 0;
+  if (d !== dir) { dir = d; if (dir && !raf) raf = requestAnimationFrame(glide); }
+}
+list.addEventListener("pointermove", e => { if (e.pointerType === "mouse") aim(e); });
+list.addEventListener("pointerleave", () => { dir = 0; });
+$("defs").onscroll = updateArrow;
+window.addEventListener("resize", () => { sizeTail(); updateArrow(); });
+document.fonts.ready.then(() => { sizeTail(); updateArrow(); });
+// The ticker. It waits while the pointer is over the card, so a word never changes mid-read.
+const card = document.querySelector(".card");
+card.addEventListener("mouseenter", () => { hovering = true; });
+card.addEventListener("mouseleave", () => { hovering = false; });
+setInterval(() => {
+  if (busy || hovering || settings.paused) return;
+  if (Date.now() >= (retryAt || shownAt + intervalMs())) load(true);
+}, 1000);
+applySize(settings.size);
+applyLock(settings.lock);
+syncNative();
+load(false);
+
+// Open links in the default browser.
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || !window.__TAURI__?.opener) return; // in a plain browser, links work normally
+  e.preventDefault();
+  window.__TAURI__?.opener?.openUrl(a.href);
+});
+</script>
+</body>
+</html>
